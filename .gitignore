@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+env/
+
+# Django
+db.sqlite3
+*.log
+staticfiles/
+media/
+backlog_receipts/
+
+# Environment secrets
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Faculty Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/faculty.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="topbar">
+    <div class="topbar-brand">
+        <span>🎓</span>
+        <span>Academic Portal — Faculty</span>
+    </div>
+    <div class="topbar-right">
+        <span class="topbar-user">👤 {{ request.user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="layout">
+    <div class="sidebar">
+        <div class="sidebar-profile">
+            <div class="avatar">{{ request.user.username|first|upper }}</div>
+            <div class="sidebar-name">{{ request.user.first_name|default:request.user.username }}</div>
+            <div class="sidebar-role">Faculty · {{ request.user.faculty.department.name }}</div>
+        </div>
+        <div class="nav-section">Main</div>
+        <div class="sidebar-nav">
+            <a href="{% url 'faculty_dashboard' %}" class="nav-item {% block nav_dashboard %}{% endblock %}">
+                <span class="nav-icon">🏠</span>
+                <span>Dashboard</span>
+            </a>
+        </div>
+        <div class="nav-section">Manage</div>
+        <div class="sidebar-nav">
+            <a href="{% url 'faculty_attendance' %}" class="nav-item {% block nav_attendance %}{% endblock %}">
+                <span class="nav-icon">📋</span>
+                <span>Attendance</span>
+            </a>
+            <a href="{% url 'faculty_marks' %}" class="nav-item {% block nav_marks %}{% endblock %}">
+                <span class="nav-icon">📝</span>
+                <span>Marks &amp; Grades</span>
+            </a>
+            <a href="{% url 'faculty_messages' %}" class="nav-item {% block nav_messages %}{% endblock %}">
+                <span class="nav-icon">✉️</span>
+                <span>Messages</span>
+                {% if unread_count %}
+                    <span class="nav-badge">{{ unread_count }}</span>
+                {% endif %}
+            </a>
+        </div>
+        <div class="nav-section">Account</div>
+        <div class="sidebar-nav">
+            <a href="{% url 'faculty_profile' %}" class="nav-item {% block nav_profile %}{% endblock %}">
+                <span class="nav-icon">👤</span>
+                <span>My Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="alert alert-{{ msg.tags|default:'success' }}">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

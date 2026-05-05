@@ -1,0 +1,115 @@
+{% extends 'student/base.html' %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+<div class="dashboard-container">
+    <!-- Welcome Header -->
+    <div class="page-header">
+        <h2>Welcome back, {{ student.user.first_name|default:student.user.username }} 👋</h2>
+        <p class="page-sub">{{ student.department.name }} &nbsp;|&nbsp; Semester {{ student.semester }} &nbsp;|&nbsp; Year {{ student.year }}</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="background:#e0f2fe;">📊</div>
+            <div class="stat-info">
+                <div class="stat-value {% if cgpa >= 8 %}highlight-positive{% elif cgpa >= 6 %}highlight-warning{% else %}highlight-negative{% endif %}">
+                    {{ cgpa }}
+                </div>
+                <div class="stat-label">CGPA</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background:#ede9fe;">📈</div>
+            <div class="stat-info">
+                <div class="stat-value {% if sgpa >= 8 %}highlight-positive{% elif sgpa >= 6 %}highlight-warning{% else %}highlight-negative{% endif %}">
+                    {{ sgpa }}
+                </div>
+                <div class="stat-label">SGPA (This Sem)</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background:#dcfce7;">📋</div>
+            <div class="stat-info">
+                <div class="stat-value {% if attendance_pct >= 80 %}highlight-positive{% elif attendance_pct >= 60 %}highlight-warning{% else %}highlight-negative{% endif %}">
+                    {{ attendance_pct }}%
+                </div>
+                <div class="stat-label">Attendance</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background:#fef9c3;">🏆</div>
+            <div class="stat-info">
+                <div class="stat-value {% if rank <= 10 %}highlight-positive{% elif rank <= 30 %}highlight-warning{% else %}highlight-negative{% endif %}">
+                    #{{ rank }}
+                </div>
+                <div class="stat-label">Dept. Rank</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:#fee2e2;">⚠️</div>
+            <div class="stat-info">
+                <div class="stat-value {% if backlogs == 0 %}highlight-positive{% elif backlogs <= 2 %}highlight-warning{% else %}highlight-negative{% endif %}">
+                    {{ backlogs }}
+                </div>
+                <div class="stat-label">Failed Subjects</div>
+                {% if active_backlogs > 0 %}
+                    <small style="font-size: 0.6rem; color: #f59e0b;">({{ active_backlogs }} active registrations)</small>
+                {% endif %}
+            </div>
+</div>
+    </div>
+
+    <!-- Profile Details Card -->
+    <div class="info-card">
+        <div class="info-card-title">Profile Details</div>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-key">Roll No</span>
+                <span class="info-val">{{ student.roll_no }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-key">Email</span>
+                <span class="info-val">{{ student.user.email|default:"Not set" }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-key">Department</span>
+                <span class="info-val">{{ student.department.name }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-key">Year</span>
+                <span class="info-val">{{ student.get_year_display }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-key">Semester</span>
+                <span class="info-val">{{ student.get_semester_display }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-key">CGPA</span>
+                <span class="info-val {% if cgpa >= 8 %}highlight-positive{% elif cgpa >= 6 %}highlight-warning{% else %}highlight-negative{% endif %}">
+                    {{ cgpa }}
+                </span>
+            </div>
+            <div class="info-item">
+                <span class="info-key">Attendance</span>
+                <span class="info-val {% if attendance_pct >= 80 %}highlight-positive{% elif attendance_pct >= 60 %}highlight-warning{% else %}highlight-negative{% endif %}">
+                    {{ attendance_pct }}%
+                </span>
+            </div>
+            <div class="info-item">
+                <span class="info-key">Department Rank</span>
+                <span class="info-val">#{{ rank }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'faculty/base.html' %}
+{% block title %}Faculty Dashboard{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Welcome, {{ faculty.user.first_name|default:faculty.user.username }} 👋</h2>
+    <p class="page-sub">{{ faculty.department.name }} &nbsp;|&nbsp; Employee ID: {{ faculty.emp_id }}</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#ede9fe;">📚</div>
+        <div>
+            <div class="stat-value">{{ subjects.count }}</div>
+            <div class="stat-label">Subjects Assigned</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#dcfce7;">👨‍🎓</div>
+        <div>
+            <div class="stat-value">{{ total_students }}</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#fee2e2;">✉️</div>
+        <div>
+            <div class="stat-value">{{ unread_count }}</div>
+            <div class="stat-label">Unread Messages</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#e0f2fe;">🏢</div>
+        <div>
+            <div class="stat-value" style="font-size:16px;">{{ faculty.department.name }}</div>
+            <div class="stat-label">Department</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title">📖 My Subjects</div>
+    {% if subjects %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Code</th>
+                    <th>Year</th>
+                    <th>Semester</th>
+                    <th>Credits</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for subject in subjects %}
+                <tr>
+                    <td><strong>{{ subject.name }}</strong></td>
+                    <td><span class="badge badge-blue">{{ subject.code }}</span></td>
+                    <td>Year {{ subject.year }}</td>
+                    <td>Sem {{ subject.semester }}</td>
+                    <td>{{ subject.credits }} cr</td>
+                    <td>
+                        <a href="{% url 'faculty_attendance' %}?subject_id={{ subject.id }}" class="btn btn-sm" style="background:#e0f2fe;color:#0369a1;text-decoration:none;">📋 Attendance</a>
+                        <a href="{% url 'faculty_marks' %}?subject_id={{ subject.id }}" class="btn btn-sm" style="background:#ede9fe;color:#6d28d9;text-decoration:none;margin-left:6px;">📝 Marks</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="no-data">
+            <div class="no-icon">📚</div>
+            <p>No subjects assigned yet. Contact admin to assign subjects.</p>
+        </div>
+    {% endif %}
+</div>
+
+{% if unread_count %}
+<div class="card" style="border-left:4px solid #ef4444;">
+    <div class="card-title">📬 You have {{ unread_count }} unread message{{ unread_count|pluralize }}</div>
+    <a href="{% url 'faculty_messages' %}" class="btn btn-primary">View Messages</a>
+</div>
+{% endif %}
+{% endblock %}
